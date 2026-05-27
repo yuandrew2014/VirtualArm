@@ -3,21 +3,33 @@ import matplotlib.pyplot as plt
 import pandas as pd
 import scipy as sc
 
+'''
+represents 5 gestures with 8 channels each
+'''
 gestures = {"fist" : [0.8, 0.7, 0.05, 0.3, 0.2, 0.1, 0.2, 0.15], 
             "rest" : [0.03, 0.02, 0.01, 0.03, 0.04, 0.01, 0.03, 0.01], 
             "pinky" : [0.01, 0.04, 0.03, 0.23, 0.58, 0.92, 0.48, 0.23], 
             "point" : [0.03, 0.5, 0.06, 0.8, 0.3, 0.24, 0.23, 0.91], 
             "spread" : [0.9, 0.02, 0.03, 0.5, 0.87, 0.32, 0.01, 0.42]}
 
+'''
+generates noise
+'''
 def noise_generation(samples): 
     return np.random.randn(samples)
 
+'''
+creates an envelope based on a sin wave 
+'''
 def envelope_generation(samples, amplitude):
     x = np.linspace(0, np.pi, samples)
     x = np.sin(x)
     x *= amplitude
     return x
 
+'''
+creates spikes that follow the envelope
+'''
 def spike_generation(n_motor_units, amplitude, envelope, sampling_rate):
     rng = np.random.default_rng()
     spikes = np.zeros(len(envelope))
@@ -31,12 +43,18 @@ def spike_generation(n_motor_units, amplitude, envelope, sampling_rate):
                 continue
     return spikes
 
+'''
+adds noise, envelope, and spikes
+'''
 def assembler(n_samples, amplitude, sampling_rate, n_motor_units):
     noise = noise_generation(n_samples)
     envelope = envelope_generation(n_samples, amplitude)
     spikes = spike_generation(n_motor_units, amplitude, envelope, sampling_rate)
     return noise + spikes + envelope
 
+'''
+creates an assemble based on the signature of the gesture
+'''
 def create_gesture(gesture, n_samples, sampling_rate, n_motor_units):
     x = []
     for i in gestures.get(gesture):
