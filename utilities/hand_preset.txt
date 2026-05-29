@@ -1,0 +1,88 @@
+hand rotation: x = 0, y = 0, z = 180
+
+
+rest:
+hand-rig rotation values:
+Thumb: 0, 0, 54.605
+Thumb2: 0, 0, -11.859
+IndexFinger: 0, 0, 5.354
+Index2: -180, 180, -180.275
+Index3: -180, 180, -181.433
+MiddleFinger: 0, 0, 0.109
+Middle2: 0, 0, -0.309
+Middle3: 0, 0, 0.347
+RingFinger: 0, 0, -2.744
+Ring2: 0, 0, -1.065
+Ring3: 0, 0, 1.945
+LittleFinger: 0, 0, -6.572
+Little2: -180, -180, 178.076
+Little3: -180, -180, 180.955
+
+
+fist:
+hand-rig rotation values:
+Thumb: 0, -60, 54.605
+Thumb2: -100, 0, -11.859
+IndexFinger: -90, 0, 5.354
+Index2: -100, 180, -180.275
+Index3: -40, 180, -181.433
+MiddleFinger: -95, 0, 0.109
+Middle2: -90, 0, -0.309
+Middle3: -90, 0, 0.347
+RingFinger: -90, 0, -2.744
+Ring2: -90, 0, -1.065
+Ring3: -100, 0, 1.945
+LittleFinger: -90, 0, -6.6572
+Little2: -90, -180, 178.076
+Little3: -45, -180, 180.955
+
+pinky:
+hand-rig rotation values:
+Thumb: 0, -60, 54.605
+Thumb2: 100, 0, -11.859
+IndexFinger: -90, 0, 5.354
+Index2: -100, 180, -180.275
+Index3: -40, 180, -181.433
+MiddleFinger: -95, 0, 0.109
+Middle2: -90, 0, -0.309
+Middle3: -90, 0, 0.347
+RingFinger: -90, 0, -2.744
+Ring2: -90, 0, -1.065
+Ring3: -100, 0, 1.945
+LittleFinger: 0, 0, -6.572
+Little2: -180, -180, 178.076
+Little3: -180, -180, 180.955
+
+point:
+hand-rig rotation values:
+Thumb: 0, -60, 54.605
+Thumb2: 100, 0, -11.859
+IndexFinger: 0, 0, 5.354
+Index2: -180, 180, -180.275
+Index3: -180, 180, -181.433
+MiddleFinger: -95, 0, 0.109
+Middle2: -90, 0, -0.309
+Middle3: -90, 0, 0.347
+RingFinger: -90, 0, -2.744
+Ring2: -90, 0, -1.065
+Ring3: -100, 0, 1.945
+LittleFinger: -90, 0, -6.6572
+Little2: -90, -180, 178.076
+Little3: -45, -180, 180.955
+
+spread:
+hand-rig rotation values:
+Thumb: 0, 0, 70
+Thumb2: 0, 0, -11.859
+IndexFinger: 0, 0, 30
+Index2: -180, 180, -180.275
+Index3: -180, 180, -181.433
+MiddleFinger: 0, 0, 0.109
+Middle2: 0, 0, -0.309
+Middle3: 0, 0, 0.347
+RingFinger: 0, 0, -18
+Ring2: 0, 0, -1.065
+Ring3: 0, 0, 1.945
+LittleFinger: 0, 0, -50
+Little2: -180, -180, 178.076
+Little3: -180, -180, 180.955
