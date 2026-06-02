@@ -74,7 +74,7 @@ def create_data(n_samples, sampling_rate, n_motor_units):
     df = pd.DataFrame(samplearray)
     df["label"] = labelarray
     df = df.sample(frac = 1).reset_index(drop = True)
-    df.to_csv(r"C:\Users\yuand\VirtualArm\data\test.csv")
+    df.to_csv(r"C:\Users\yuand\VirtualArm\data\test_emg.csv")
     
 
 create_data(200, 1000, 10)

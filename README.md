@@ -5,3 +5,5 @@ sklearn
 scipy
 pandas
 ipykernel
+mediapipe
+opencv-python

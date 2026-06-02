@@ -12,6 +12,7 @@ class GestureMessage
 }
 public class UDPReceiver : MonoBehaviour
 {
+    public CanvasController canvasController;
     public HandController handController;
     UdpClient udpClient;
     IPEndPoint endPoint;
@@ -32,6 +33,7 @@ public class UDPReceiver : MonoBehaviour
             string message = Encoding.UTF8.GetString(data);
             GestureMessage msg = JsonUtility.FromJson<GestureMessage>(message);
             handController.SetGesture(msg.gesture);
+            canvasController.buttonClicker(msg.gesture);
         }
         
     }

@@ -139,6 +139,9 @@ public class HandController : MonoBehaviour
 
     void Update()
     {
+        transform.position = Camera.main.transform.position + Camera.main.transform.forward * 5f - Camera.main.transform.up;
+        transform.rotation = Quaternion.LookRotation(transform.position - Camera.main.transform.position);
+        transform.Rotate(270f, 180f, 0);
         for (int i = 0; i < bones.Length; i++)
         {
             bones[i].localRotation = Quaternion.Lerp(
