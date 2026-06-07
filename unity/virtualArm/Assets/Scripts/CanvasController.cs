@@ -13,13 +13,20 @@ public class CanvasController : MonoBehaviour
     public TMP_Text option4Text;
     public TMP_Text correctnessText;
     public TMP_Text output;
+    public TMP_Text counter;
+    public MusicRewardSystem musicRewardSystem;
 
     TextAsset questioncsv;
+    
 
     public Button button1;
     public Button button2;
     public Button button3;
     public Button button4;
+    public Button nextButton;
+
+    int answeredQuestions = 0;
+    int totalQuestions = 0;
 
     int currentIndex;
     string correctAnswer;
@@ -29,6 +36,7 @@ public class CanvasController : MonoBehaviour
     const string allChars = "abcdefghijklmnopqrstuvwxyz0123456789";
     List<List<string>> questionList = new List<List<string>>();
     Dictionary<int, TMP_Text> optionMap;
+
 
     void UpdateOptions()
     {
@@ -69,6 +77,7 @@ public class CanvasController : MonoBehaviour
     void LoadQuestion()
     {
         currentInput = "";
+        lastGesture = "";
         output.text = "";
         correctnessText.text = "";
 
@@ -85,12 +94,14 @@ public class CanvasController : MonoBehaviour
         button2.interactable = state;
         button3.interactable = state;
         button4.interactable = state;
+        nextButton.interactable = state;
     }
 
     void NextQuestion()
     {
         SetButtonsInteractable(true);
         LoadQuestion();
+        
     }
 
     public void buttonClicker(string gesture)
@@ -109,6 +120,30 @@ public class CanvasController : MonoBehaviour
         }
     }
 
+    public void ClickNext()
+    {
+        if (questionList.Count == 0)
+        {
+            SetButtonsInteractable(false);
+            correctnessText.text = "Finished, now restarting!";
+            answeredQuestions = 0;
+            Invoke("RestartCards", 2f);
+        }
+        else
+        {
+            questionList.Remove(questionList[currentIndex]);
+            answeredQuestions++;
+            musicRewardSystem.CorrectAnswerMusic();
+            NextQuestion();
+        }
+    }
+
+    void RestartCards()
+    {
+        GenerateQuestionList();
+        totalQuestions = questionList.Count;
+        NextQuestion();
+    }
     public void CheckAnswer(string selectedChar)
     {
         currentInput += selectedChar;
@@ -126,13 +161,48 @@ public class CanvasController : MonoBehaviour
         {
             correctnessText.text = "Correct!";
             SetButtonsInteractable(false);
-            Invoke("NextQuestion", 1.5f);
+            questionList.Remove(questionList[currentIndex]);
+            answeredQuestions++;
+            musicRewardSystem.CorrectAnswerMusic();
+            if (questionList.Count == 0)
+            {
+                correctnessText.text = "Finished, now restarting!";
+                answeredQuestions = 0;
+                Invoke("RestartCards", 2f);
+            }
+            else
+            {
+                Invoke("NextQuestion", 1.5f);
+            }
         }
         else
         {
             correctnessText.text = "Keep going...";
             UpdateOptions(); // refresh buttons for next character needed
         }
+    }
+    void Shuffle<T>(List<T> list)
+    {
+        int n = list.Count;
+        while (n > 1)
+        {
+            n--;
+            int k = UnityEngine.Random.Range(0, n + 1);
+            (list[k], list[n]) = (list[n], list[k]);
+        }
+    }
+    public void GenerateQuestionList()
+    {
+        string[] questions = questioncsv.text.Split(new char[] { '\n' }, StringSplitOptions.RemoveEmptyEntries);
+        foreach (string question in questions)
+        {
+            string[] values = question.Split(',');
+            if (values.Length < 3) continue;
+
+            List<string> pair = new List<string> { values[1].Trim(), values[2].Trim() };
+            questionList.Add(pair);
+        }
+        Shuffle(questionList);
     }
 
     void Start()
@@ -144,15 +214,7 @@ public class CanvasController : MonoBehaviour
             return;
         }
 
-        string[] questions = questioncsv.text.Split(new char[] { '\n' }, StringSplitOptions.RemoveEmptyEntries);
-        foreach (string question in questions)
-        {
-            string[] values = question.Split(',');
-            if (values.Length < 3) continue;
-
-            List<string> pair = new List<string> { values[1].Trim(), values[2].Trim() };
-            questionList.Add(pair);
-        }
+        GenerateQuestionList();
 
         optionMap = new Dictionary<int, TMP_Text>()
         {
@@ -162,12 +224,14 @@ public class CanvasController : MonoBehaviour
             { 4, option4Text },
         };
 
+        totalQuestions = questionList.Count;
         LoadQuestion();
 
         button1.onClick.AddListener(() => CheckAnswer(option1Text.text));
         button2.onClick.AddListener(() => CheckAnswer(option2Text.text));
         button3.onClick.AddListener(() => CheckAnswer(option3Text.text));
         button4.onClick.AddListener(() => CheckAnswer(option4Text.text));
+        nextButton.onClick.AddListener(() => ClickNext());
     }
 
     void Update()
@@ -175,5 +239,6 @@ public class CanvasController : MonoBehaviour
         transform.position = Camera.main.transform.position + Camera.main.transform.forward * 12f;
         transform.rotation = Quaternion.LookRotation(transform.position - Camera.main.transform.position);
         transform.Rotate(180f, 180f, 0);
+        counter.text = $"Progress: {answeredQuestions}/{totalQuestions}";
     }
 }
